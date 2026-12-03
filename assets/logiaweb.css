@@ -1,0 +1,39 @@
+/* Logiaweb brand, applied like adrien-ninet.com/partners: Inter Tight, #f5f5f5 ground, white cards with a
+   hairline and a soft shadow, #151313 ink, warm greys, monospace for small labels. Orange (#F54E00) only for
+   the main button and one highlight per page (5%). The real Logiaweb logo at the top and in the footer. Light only. */
+@font-face{font-family:"Inter Tight";src:url("LW_FONT_SRC") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  color-scheme:light;
+  --lw-bg:#f5f5f5;--lw-card:#ffffff;--lw-inset:#f4f4f4;
+  --lw-ink:#151313;--lw-mute:#5f5b5b;--lw-faint:#868686;--lw-line:#e4e4e4;
+  --lw-orange:#f54e00;--lw-soft:#fff3ec;--lw-soft-ink:#8a3300;--lw-soft-line:#ffd9c4;
+  --lw-font:"Inter Tight",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --lw-mono:ui-monospace,"SF Mono",Menlo,monospace;
+  --lw-shadow:0 0 0 1px #e8e8e8,0 1px 2px rgba(0,0,0,.03),0 12px 40px rgba(0,0,0,.06);
+}
+body{font-family:var(--lw-font);background:var(--lw-bg);color:var(--lw-ink);-webkit-font-smoothing:antialiased}
+.lw-em,h1 em,h2 em{font-style:normal;color:var(--lw-orange)}
+/* The orange CTA, same construction as adrien-ninet.com */
+.lw-cta{--t:#f66e00;--b:#f54e00;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;
+  font:600 16px/1 var(--lw-font);color:#fff;text-decoration:none;padding:13px 22px;min-height:46px;border-radius:14px;
+  background:linear-gradient(180deg,var(--t) 0%,var(--b) 100%);
+  box-shadow:inset 0 1px 0 0 rgba(255,255,255,.33),0 0 0 1px #d94300,0 3px 4px -1px rgba(252,96,16,.95);
+  transition:transform .12s ease,box-shadow .12s ease}
+.lw-cta:hover{--t:#ff7b4c;--b:#f66e00}
+.lw-cta:active{--t:#f05e00;--b:#e64800;transform:scale(.985);box-shadow:inset 0 1px 2px 0 rgba(0,0,0,.12),0 0 0 1px #d94300,0 1px 2px -1px rgba(252,96,16,.6)}
+.lw-cta:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #d94300,0 0 0 3px #fff,0 0 0 5px #f54e00}
+/* Second button: white card with a hairline */
+.lw-ghost{display:inline-flex;align-items:center;justify-content:center;border:0;cursor:pointer;font:600 16px/1 var(--lw-font);color:var(--lw-ink);
+  text-decoration:none;padding:13px 20px;min-height:46px;border-radius:14px;background:linear-gradient(180deg,#fff 0%,#f6f6f6 100%);
+  box-shadow:0 0 0 1px var(--lw-line),0 1px 2px rgba(0,0,0,.05)}
+.lw-ghost:hover{box-shadow:0 0 0 1px #d6d6d6,0 1px 2px rgba(0,0,0,.06)}
+.lw-ghost:focus-visible{outline:2px solid var(--lw-ink);outline-offset:2px}
+/* Wordmark at the top, signature at the bottom */
+.lw-mark{display:inline-block;font:14px/1 var(--lw-mono);color:var(--lw-faint);text-decoration:none}
+.lw-logo{display:inline-flex;text-decoration:none}
+.lw-logo .lw-logo-svg{height:26px;width:auto;display:block}
+.lw-foot{max-width:1180px;margin:0 auto;padding:40px max(5vw,16px) 36px;display:flex;justify-content:center}
+.lw-foot a{display:inline-flex;align-items:center;gap:8px;font:13px/1 var(--lw-mono);color:var(--lw-faint);text-decoration:none;opacity:.75;transition:opacity .15s}
+.lw-foot a:hover{opacity:1}
+.lw-foot .lw-logo-svg{height:15px;width:auto;display:block}
+@media(prefers-reduced-motion:reduce){.lw-cta{transition:none}}
