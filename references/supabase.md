@@ -7,7 +7,7 @@ Pick the first that works, and say which in one line:
 1. **The Supabase MCP server** (`https://mcp.supabase.com/mcp`). If it's connected, use it to create the project, apply migrations (`apply_migration`), run SQL, read the advisors, generate types and search the docs. If it isn't, offer to add it: `claude mcp add --transport http supabase https://mcp.supabase.com/mcp`, then the person signs in once in the browser. Ask before adding it.
 2. **The Supabase CLI** (`npx supabase ...`): `npx supabase login`, `npx supabase init`, `npx supabase link --project-ref <ref>`, `npx supabase db push` to apply migrations, `npx supabase gen types typescript --linked > src/lib/database.types.ts`.
 
-If they don't have a Supabase account yet: they sign up at supabase.com (free plan), create an organization, and you create the project (or they do, and give you its reference id). Name it after the app, with `-dev` at the end: the live app gets its own project in pass 10. Pick the region closest to their users.
+If they don't have a Supabase account yet: they sign up at supabase.com (free plan), create an organization, and you create the project (or they do, and give you its reference id). Name it after the app, with `-dev` at the end: the live app gets its own project in pass 11. Pick the region closest to their users.
 
 ## Keys
 

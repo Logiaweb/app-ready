@@ -25,7 +25,7 @@ If they have no domain yet, keep the built-in sender for now and put Resend on t
 
 ## URLs
 
-In Authentication, URL configuration: the site URL is `http://localhost:3000` for now, plus the redirect URLs the app uses. Pass 10 adds the live address.
+In Authentication, URL configuration: the site URL is `http://localhost:3000` for now, plus the redirect URLs the app uses. Pass 11 adds the live address.
 
 ## Check
 

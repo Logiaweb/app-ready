@@ -12,6 +12,8 @@ One migration, `supabase/migrations/<timestamp>_security.sql`. For each table, f
 - No policy for `anon` unless the data map says something is public.
 - **Public links** (a client paying or approving without an account): never open the table to `anon`. Use a server route or a `security definer` function that takes the link's token, checks it, and returns or changes only that one row, with exactly the fields the public page shows. Tokens are long and random (`encode(gen_random_bytes(24), 'hex')`), never the short reference people see.
 
+If the data map chose a team or clients, write the role-based rules from `references/team.md` (section "The security rules") instead of the owner-only ones.
+
 ## Prove it works
 
 Don't trust the rules, test them:

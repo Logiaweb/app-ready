@@ -1,4 +1,4 @@
-# Pass 10: Go live, then stop
+# Pass 11: Go live, then stop
 
 The live app gets its own Supabase project, so real users never share a database with test data.
 
@@ -14,3 +14,5 @@ The live app gets its own Supabase project, so real users never share a database
    - Redeploy and check that a visit and an event show up.
 
 Then say, in one line: "Your app is live at <address>." List anything left on the "Needs you" list, and stop. Don't start new work unless they ask.
+
+If pass 5 ran: set the site URL used in invite links to the live address, send yourself a real invite from the live app, accept it in a private window, and check it opens the right workspace or project.

@@ -1,6 +1,6 @@
 ---
 name: app-ready
-description: Makes a finished web app real and takes it live. For apps built on sample data (data kept in the browser, a pretend sign-in, simulated payments and emails), it saves a version, lists everything fake, shows a data map page to approve (tables, links between them, who sees what, a few decisions to pick, then a prompt to copy back), then connects Supabase - tables saved as migration files, row level security on every table and proven with a second account, real sign-in by email code or link with Resend for the emails, screens swapped from sample data to Supabase one by one, uploads in Supabase Storage, Stripe in test mode when the app takes money - then runs the checks, shows a report and walks to a live app on Vercel with analytics, and stops once it's live. Use when someone says their web app is done, wants to connect a backend or database, add real sign-in or accounts, save data for real, connect Supabase or Stripe, or put their app online. For websites and landing pages, use launch-ready instead.
+description: Makes a finished web app real and takes it live. For apps built on sample data (data kept in the browser, a pretend sign-in, simulated payments and emails), it saves a version, lists everything fake, shows a data map page to approve (tables, links between them, who sees what, a few decisions to pick, then a prompt to copy back), then connects Supabase - tables saved as migration files, row level security on every table and proven with a second account, real sign-in by email code or link with Resend for the emails, optionally a team and clients (invite people by email, roles like owner, admin, member and client, permissions enforced by the database, clients who see only their own project), screens swapped from sample data to Supabase one by one, uploads in Supabase Storage, Stripe in test mode when the app takes money - then runs the checks, shows a report and walks to a live app on Vercel with analytics, and stops once it's live. Use when someone says their web app is done, wants to connect a backend or database, add real sign-in or accounts, save data for real, connect Supabase or Stripe, invite team members or clients, add roles or permissions, or put their app online. For websites and landing pages, use launch-ready instead.
 ---
 
 # App ready
@@ -18,12 +18,13 @@ The app looks finished but runs on sample data. This skill makes it real with Su
 | 2 | Supabase setup | `references/supabase.md` |
 | 3 | Security on every table | `references/security.md` |
 | 4 | Real sign-in | `references/auth.md` |
-| 5 | Swap the sample data, screen by screen | `references/data-swap.md` |
-| 6 | File uploads | `references/storage.md` |
-| 7 | Payments in Stripe test mode (only if the app takes money) | `references/payments.md` |
-| 8 | Checks | `references/checks.md` |
-| 9 | Report | `references/report.md` |
-| 10 | Go live, then stop | `references/go-live.md` |
+| 5 | Team and clients: invites, roles, permissions (optional, only if the data map chose it) | `references/team.md` |
+| 6 | Swap the sample data, screen by screen | `references/data-swap.md` |
+| 7 | File uploads | `references/storage.md` |
+| 8 | Payments in Stripe test mode (only if the app takes money) | `references/payments.md` |
+| 9 | Checks | `references/checks.md` |
+| 10 | Report | `references/report.md` |
+| 11 | Go live, then stop | `references/go-live.md` |
 
 Read each reference when you reach its pass, not before. If the person asks for one thing only ("just add sign-in"), run pass 0, the data map for what that touches, then that pass and a short report.
 
@@ -49,7 +50,7 @@ Then go to pass 1. Change nothing in the app before the data map is approved.
 ## Done when
 
 - The data map was approved and the build follows it.
-- Every table has row level security, and the second-account test passed.
+- Every table has row level security, and the second-account test passed (and the role test, if pass 5 ran).
 - Sign-in, the app's data and its uploads are real; anything still simulated is listed in the report.
 - The report page is shown, with the "Needs you" list.
 - The app is live on Vercel with analytics on, or the person chose to stop before that.

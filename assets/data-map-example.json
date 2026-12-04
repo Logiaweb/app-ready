@@ -3,95 +3,308 @@
   "title": "Seal: make the app *real*",
   "summary": "Today Seal keeps everything in the browser: sign-in accepts any six digits and money moves are simulated. After this, accounts, clients, projects and pictures live in Supabase, and the client pays through Stripe in test mode.",
   "fake": [
-    ["Clients, projects and the timeline", "src/lib/seal/store.ts (localStorage)", "Real: Supabase tables, private to each account"],
-    ["Sign-up and sign-in codes", "auth-screen.tsx, sign-in.tsx", "Real: Supabase Auth, a 6-digit code sent by email"],
-    ["Proposal and reminder emails", "store.ts createProject, sendReminder", "Real: sent with Resend from a server route"],
-    ["Client photos", "client-picture-picker.tsx (data URLs)", "Real: Supabase Storage, private to the account"],
-    ["The client funds the project", "pay-screen.tsx, store.ts fundProject", "Real: Stripe Checkout in test mode, confirmed by webhook"],
-    ["Holding, releasing and paying out", "store.ts approveProject, payouts", "Stays simulated: escrow needs Stripe Connect and a legal check"],
-    ["Sample projects and a year of history", "src/lib/seal/seed.ts", "Real: kept as seed data and a Load sample data button"]
+    [
+      "Clients, projects and the timeline",
+      "src/lib/seal/store.ts (localStorage)",
+      "Real: Supabase tables, private to each account"
+    ],
+    [
+      "Sign-up and sign-in codes",
+      "auth-screen.tsx, sign-in.tsx",
+      "Real: Supabase Auth, a 6-digit code sent by email"
+    ],
+    [
+      "Proposal and reminder emails",
+      "store.ts createProject, sendReminder",
+      "Real: sent with Resend from a server route"
+    ],
+    [
+      "Client photos",
+      "client-picture-picker.tsx (data URLs)",
+      "Real: Supabase Storage, private to the account"
+    ],
+    [
+      "The client funds the project",
+      "pay-screen.tsx, store.ts fundProject",
+      "Real: Stripe Checkout in test mode, confirmed by webhook"
+    ],
+    [
+      "Holding, releasing and paying out",
+      "store.ts approveProject, payouts",
+      "Stays simulated: escrow needs Stripe Connect and a legal check"
+    ],
+    [
+      "Sample projects and a year of history",
+      "src/lib/seal/seed.ts",
+      "Real: kept as seed data and a Load sample data button"
+    ]
   ],
   "tables": [
     {
       "name": "profiles",
       "about": "One row per account, made automatically at sign-up.",
       "fields": [
-        ["id", "uuid", "the account, from Supabase Auth"],
-        ["name", "text", "shown in the sidebar"],
-        ["studio", "text", "on proposals"],
-        ["work", "work_type", "design, development, writing or other"],
-        ["payout_account", "text", "last 4 digits only"],
-        ["onboarded_at", "timestamptz", "empty until onboarding is done"]
+        [
+          "id",
+          "uuid",
+          "the account, from Supabase Auth"
+        ],
+        [
+          "name",
+          "text",
+          "shown in the sidebar"
+        ],
+        [
+          "studio",
+          "text",
+          "on proposals"
+        ],
+        [
+          "work",
+          "work_type",
+          "design, development, writing or other"
+        ],
+        [
+          "payout_account",
+          "text",
+          "last 4 digits only"
+        ],
+        [
+          "onboarded_at",
+          "timestamptz",
+          "empty until onboarding is done"
+        ]
       ],
       "who": "Only the account itself.",
-      "screens": ["Onboarding", "Settings", "Sidebar"]
+      "screens": [
+        "Onboarding",
+        "Settings",
+        "Sidebar"
+      ]
     },
     {
       "name": "clients",
       "about": "The people who fund and approve projects.",
       "fields": [
-        ["id", "uuid", ""],
-        ["owner_id", "uuid", "the freelancer's account"],
-        ["name", "text", "the person who approves"],
-        ["company", "text", ""],
-        ["email", "text", "where proposals go"],
-        ["picture", "text", "one of the 11 heads, or a file in Storage"]
+        [
+          "id",
+          "uuid",
+          ""
+        ],
+        [
+          "owner_id",
+          "uuid",
+          "the freelancer's account"
+        ],
+        [
+          "name",
+          "text",
+          "the person who approves"
+        ],
+        [
+          "company",
+          "text",
+          ""
+        ],
+        [
+          "email",
+          "text",
+          "where proposals go"
+        ],
+        [
+          "picture",
+          "text",
+          "one of the 11 heads, or a file in Storage"
+        ]
       ],
       "who": "Only the account that added the client.",
-      "screens": ["Sidebar", "Board filter", "New project", "Project"]
+      "screens": [
+        "Sidebar",
+        "Board filter",
+        "New project",
+        "Project"
+      ]
     },
     {
       "name": "projects",
       "about": "One proposal, from sent to paid.",
       "fields": [
-        ["id", "uuid", ""],
-        ["owner_id", "uuid", "the freelancer's account"],
-        ["client_id", "uuid", "the client it's for"],
-        ["ref", "text", "short reference, like SL-118"],
-        ["title", "text", ""],
-        ["amount_cents", "integer", "in euro cents"],
-        ["stage", "stage", "proposal, funded, progress, review, approved or paid"],
-        ["payment_failed", "boolean", "the client's last card attempt failed"],
-        ["due", "date", ""],
-        ["payout_date", "date", ""],
-        ["summary", "text", ""],
-        ["scope", "text[]", "3 to 6 lines"],
-        ["position", "integer", "order inside its board column"],
-        ["link_token", "text", "long random token for the client's link"]
+        [
+          "id",
+          "uuid",
+          ""
+        ],
+        [
+          "owner_id",
+          "uuid",
+          "the freelancer's account"
+        ],
+        [
+          "client_id",
+          "uuid",
+          "the client it's for"
+        ],
+        [
+          "ref",
+          "text",
+          "short reference, like SL-118"
+        ],
+        [
+          "title",
+          "text",
+          ""
+        ],
+        [
+          "amount_cents",
+          "integer",
+          "in euro cents"
+        ],
+        [
+          "stage",
+          "stage",
+          "proposal, funded, progress, review, approved or paid"
+        ],
+        [
+          "payment_failed",
+          "boolean",
+          "the client's last card attempt failed"
+        ],
+        [
+          "due",
+          "date",
+          ""
+        ],
+        [
+          "payout_date",
+          "date",
+          ""
+        ],
+        [
+          "summary",
+          "text",
+          ""
+        ],
+        [
+          "scope",
+          "text[]",
+          "3 to 6 lines"
+        ],
+        [
+          "position",
+          "integer",
+          "order inside its board column"
+        ],
+        [
+          "link_token",
+          "text",
+          "long random token for the client's link"
+        ]
       ],
       "who": "Only the freelancer who created it. The client sees one project through its link, never the table.",
-      "screens": ["Board", "Project", "New project", "Payments", "Dashboard"]
+      "screens": [
+        "Board",
+        "Project",
+        "New project",
+        "Payments",
+        "Dashboard"
+      ]
     },
     {
       "name": "project_events",
       "about": "The project's timeline: sent, viewed, funded, approved, released.",
       "fields": [
-        ["id", "uuid", ""],
-        ["owner_id", "uuid", "same account as the project"],
-        ["project_id", "uuid", "deleted with its project"],
-        ["at", "timestamptz", ""],
-        ["kind", "event_kind", "one of 12, like funded or changes"],
-        ["actor", "text", "you, client or seal"],
-        ["text", "text", "the line shown in Activity"],
-        ["detail", "text", "optional, like the change request"]
+        [
+          "id",
+          "uuid",
+          ""
+        ],
+        [
+          "owner_id",
+          "uuid",
+          "same account as the project"
+        ],
+        [
+          "project_id",
+          "uuid",
+          "deleted with its project"
+        ],
+        [
+          "at",
+          "timestamptz",
+          ""
+        ],
+        [
+          "kind",
+          "event_kind",
+          "one of 12, like funded or changes"
+        ],
+        [
+          "actor",
+          "text",
+          "you, client or seal"
+        ],
+        [
+          "text",
+          "text",
+          "the line shown in Activity"
+        ],
+        [
+          "detail",
+          "text",
+          "optional, like the change request"
+        ]
       ],
       "who": "Only the freelancer who owns the project.",
-      "screens": ["Project (Activity)", "Dashboard"]
+      "screens": [
+        "Project (Activity)",
+        "Dashboard"
+      ]
     },
     {
       "name": "payments",
       "about": "Each Stripe test payment for a project, written by the webhook.",
       "fields": [
-        ["id", "uuid", ""],
-        ["owner_id", "uuid", "the freelancer's account"],
-        ["project_id", "uuid", ""],
-        ["stripe_session_id", "text", "from Stripe Checkout"],
-        ["amount_cents", "integer", ""],
-        ["status", "text", "paid or failed"],
-        ["created_at", "timestamptz", ""]
+        [
+          "id",
+          "uuid",
+          ""
+        ],
+        [
+          "owner_id",
+          "uuid",
+          "the freelancer's account"
+        ],
+        [
+          "project_id",
+          "uuid",
+          ""
+        ],
+        [
+          "stripe_session_id",
+          "text",
+          "from Stripe Checkout"
+        ],
+        [
+          "amount_cents",
+          "integer",
+          ""
+        ],
+        [
+          "status",
+          "text",
+          "paid or failed"
+        ],
+        [
+          "created_at",
+          "timestamptz",
+          ""
+        ]
       ],
       "who": "Only the freelancer. Only the server (the Stripe webhook) writes it.",
-      "screens": ["Payments", "Project"]
+      "screens": [
+        "Payments",
+        "Project"
+      ]
     }
   ],
   "links": [
@@ -102,10 +315,54 @@
   ],
   "public": "A client opens /pay/<link token> without an account. A server route checks the token and returns only that project's title, amount, scope, stage and the freelancer's studio name. Funding opens Stripe Checkout; approving or asking for changes goes through the same route. A wrong or old token shows nothing.",
   "decisions": [
-    {"id": "signin", "question": "How do people sign in?", "options": ["A 6-digit code by email, like today's screens", "A magic link by email", "Email code plus Google sign-in"], "default": 0},
-    {"id": "sample", "question": "What does a new account start with?", "options": ["Empty, with a Load sample data button", "The sample projects already loaded"], "default": 0},
-    {"id": "money", "question": "What happens to money?", "options": ["Funding is real in Stripe test mode; holding and payouts stay simulated", "Everything stays simulated for now"], "default": 0},
-    {"id": "emails", "question": "Who sends the emails?", "options": ["Resend, from your own domain", "Supabase's built-in sender for now (a few emails an hour)"], "default": 0}
+    {
+      "id": "signin",
+      "question": "How do people sign in?",
+      "options": [
+        "A 6-digit code by email, like today's screens",
+        "A magic link by email",
+        "Email code plus Google sign-in"
+      ],
+      "default": 0
+    },
+    {
+      "id": "sample",
+      "question": "What does a new account start with?",
+      "options": [
+        "Empty, with a Load sample data button",
+        "The sample projects already loaded"
+      ],
+      "default": 0
+    },
+    {
+      "id": "money",
+      "question": "What happens to money?",
+      "options": [
+        "Funding is real in Stripe test mode; holding and payouts stay simulated",
+        "Everything stays simulated for now"
+      ],
+      "default": 0
+    },
+    {
+      "id": "emails",
+      "question": "Who sends the emails?",
+      "options": [
+        "Resend, from your own domain",
+        "Supabase's built-in sender for now (a few emails an hour)"
+      ],
+      "default": 0
+    },
+    {
+      "id": "people",
+      "question": "Who uses the app?",
+      "options": [
+        "You and your clients: each client sees only their own project",
+        "Only you",
+        "Your team and your clients, with roles",
+        "You and your team, with roles"
+      ],
+      "default": 0
+    }
   ],
   "promptIntro": "The Seal data map is approved. Build it exactly as in .app-ready/data-map.json.",
   "promptOutro": "Continue with the app-ready passes, starting with the Supabase setup."

@@ -1,4 +1,4 @@
-# Pass 6: File uploads
+# Pass 7: File uploads
 
 Only if the app takes files (profile pictures, client photos, documents). Pictures that ship with the app (illustrations, icons, a fixed set of avatars) stay in the app's `public/` folder.
 

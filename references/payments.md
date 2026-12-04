@@ -1,4 +1,4 @@
-# Pass 7: Payments in Stripe test mode
+# Pass 8: Payments in Stripe test mode
 
 Only if the app takes money. Everything in this pass runs in **test mode**: real screens, real Stripe, fake cards, no money moves. Going live with payments is the person's decision, after this skill, and goes on the "Needs you" list.
 

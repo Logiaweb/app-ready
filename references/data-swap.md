@@ -1,4 +1,4 @@
-# Pass 5: Swap the sample data, screen by screen
+# Pass 6: Swap the sample data, screen by screen
 
 The goal: every screen reads and writes Supabase, and looks exactly as it did.
 
